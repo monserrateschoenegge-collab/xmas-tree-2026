@@ -201,6 +201,7 @@ let themeIdx=0;
 const cv=document.getElementById("cv");
 const ctx=cv.getContext("2d",{alpha:false});
 let W=0,H=0,DPR=1,SCALE=1,camCX=0,camCY=0,portrait=false;
+let MOB_DPR=2;
 
 /* --------- sprite factory: soft luminous dot --------- */
 function makeSprite(color,soft){
@@ -243,7 +244,9 @@ let P=null;
 
 function buildTree(){
   const rnd=mulberry32(20261225);
-  const NS=1500, NSTR=5, TURNS=3.60, NDUST=9000, NB=420, NC=1100;
+  const MOB = Math.min(window.innerWidth, window.innerHeight) < 820;
+  const NS=MOB?1100:1500, NSTR=5, TURNS=3.60, NDUST=MOB?3600:9000,
+        NB=MOB?300:420, NC=MOB?560:1100;
   const total=NS*NSTR+NSTR*NS*0+NDUST+NB+NC+NS*2;
   const cap=NS*NSTR+NDUST+NB+NC+NS*2+50;
   const arr={
@@ -339,7 +342,8 @@ let autoSpin=true;
 
 /* ============================ resize ============================ */
 function resize(){
-  DPR=Math.min(window.devicePixelRatio||1,2);
+  MOB_DPR = Math.min(window.innerWidth, window.innerHeight) < 820 ? 1.6 : 2;
+  DPR=Math.min(window.devicePixelRatio||1, MOB_DPR);
   W=window.innerWidth;H=window.innerHeight;
   cv.width=Math.floor(W*DPR);cv.height=Math.floor(H*DPR);
   cv.style.width=W+"px";cv.style.height=H+"px";
